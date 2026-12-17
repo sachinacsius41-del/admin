@@ -13,13 +13,15 @@ const AdminLayout = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#f8f6f2]">
+    <div className="min-h-screen w-full bg-[#F9F6F1]">
       <Sidebar
         mobileOpen={mobileOpen}
         onClose={closeSidebar}
       />
 
-      <div className="min-h-screen lg:ml-72">
+      {/* Main section starts beside the fixed sidebar */}
+      <div className="min-h-screen min-w-0 w-full lg:ml-72 lg:w-[calc(100%-18rem)]">
+
         <Topbar
           onMenuClick={() => setMobileOpen(true)}
         />

@@ -1,5 +1,5 @@
-
 import { NavLink } from 'react-router-dom';
+
 import {
   LayoutDashboard,
   Package,
@@ -30,9 +30,9 @@ const HOVER = '#EFE6DA';
 const Sidebar = ({ mobileOpen = false, onClose }) => {
   return (
     <>
-      {/* DESKTOP SIDEBAR */}
+      {/* DESKTOP SIDEBAR - FIXED LEFT */}
       <aside
-        className="hidden h-screen w-72 shrink-0 flex-col border-r lg:flex"
+        className="fixed inset-y-0 left-0 z-40 hidden h-screen w-72 shrink-0 flex-col border-r lg:flex"
         style={{
           backgroundColor: SIDEBAR_BG,
           color: DARK,
@@ -45,6 +45,7 @@ const Sidebar = ({ mobileOpen = false, onClose }) => {
       {/* MOBILE SIDEBAR */}
       {mobileOpen && (
         <div className="fixed inset-0 z-50 lg:hidden">
+
           <button
             type="button"
             aria-label="Close navigation"
