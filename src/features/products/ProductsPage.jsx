@@ -107,9 +107,10 @@ const ProductsPage = () => {
         action={
           <Link
             to="/products/new"
-            className="inline-flex items-center gap-2 rounded-xl bg-[#471d2c] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#60283c]"
+            style={{ color: '#FFFFFF' }}
+            className="inline-flex items-center gap-2 rounded-xl bg-[#471d2c] px-5 py-3 text-sm font-semibold transition hover:bg-[#60283c]"
           >
-            <Plus size={18} />
+            <Plus size={18} color="#FFFFFF" />
             Add Product
           </Link>
         }
