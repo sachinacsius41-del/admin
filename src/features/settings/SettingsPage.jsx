@@ -171,10 +171,7 @@ const SettingsPage = () => {
                 </label>
 
                 <div className="relative">
-                  <User
-                    size={17}
-                    className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"
-                  />
+                  
 
                   <input
                     type="text"
@@ -194,10 +191,7 @@ const SettingsPage = () => {
                 </label>
 
                 <div className="relative">
-                  <Mail
-                    size={17}
-                    className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"
-                  />
+                 
 
                   <input
                     type="email"

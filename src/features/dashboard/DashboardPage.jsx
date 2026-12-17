@@ -1,5 +1,6 @@
 
 import { useEffect, useState } from 'react';
+
 import {
   Package,
   Tags,
@@ -8,14 +9,17 @@ import {
   ArrowRight,
   Clock,
 } from 'lucide-react';
+
 import { Link } from 'react-router-dom';
 import toast from 'react-hot-toast';
 
 import api from '../../api/axios';
 import API_ENDPOINTS from '../../api/endpoints';
+
 import PageHeader from '../../components/common/PageHeader';
 import LoadingSpinner from '../../components/common/LoadingSpinner';
 import StatCard from '../../components/common/StatCard';
+
 import { formatDate } from '../../utils/formatDate';
 
 const DashboardPage = () => {
@@ -55,6 +59,7 @@ const DashboardPage = () => {
       description: `${stats?.activeProducts ?? 0} active products`,
       icon: Package,
       color: 'gold',
+      link: '/products',
     },
     {
       title: 'Categories',
@@ -62,6 +67,7 @@ const DashboardPage = () => {
       description: 'Available categories',
       icon: Tags,
       color: 'burgundy',
+      link: '/categories',
     },
     {
       title: 'Quote Requests',
@@ -69,6 +75,7 @@ const DashboardPage = () => {
       description: `${stats?.newQuotes ?? 0} new requests`,
       icon: FileText,
       color: 'blue',
+      link: '/quotes',
     },
     {
       title: 'Contact Messages',
@@ -76,30 +83,49 @@ const DashboardPage = () => {
       description: `${stats?.newContacts ?? 0} new messages`,
       icon: MessageSquare,
       color: 'green',
+      link: '/contacts',
     },
   ];
 
   return (
     <div>
+      {/* PAGE HEADER */}
       <PageHeader
         title="Dashboard"
         description="Welcome to your JerMar Monuments administration workspace."
       />
 
+      {/* DASHBOARD STATISTICS */}
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4">
         {dashboardStats.map((item) => (
-          <StatCard key={item.title} {...item} />
+          <Link
+            key={item.title}
+            to={item.link}
+            className="block rounded-2xl transition duration-200 hover:-translate-y-1 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-[#a37547] focus:ring-offset-2"
+            aria-label={`Open ${item.title}`}
+          >
+            <StatCard
+              title={item.title}
+              value={item.value}
+              description={item.description}
+              icon={item.icon}
+              color={item.color}
+            />
+          </Link>
         ))}
       </div>
 
+      {/* RECENT ACTIVITY */}
       <div className="mt-9 grid grid-cols-1 gap-6 xl:grid-cols-2">
-        {/* Recent quote requests */}
+
+        {/* RECENT QUOTE REQUESTS */}
         <section className="overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm">
           <div className="flex items-center justify-between border-b border-gray-100 px-6 py-5">
             <div>
               <h2 className="font-serif text-xl font-semibold text-[#471d2c]">
                 Recent Quote Requests
               </h2>
+
               <p className="mt-1 text-xs text-gray-400">
                 Latest customer enquiries
               </p>
@@ -109,7 +135,8 @@ const DashboardPage = () => {
               to="/quotes"
               className="flex items-center gap-1 text-sm font-semibold text-[#a37547] hover:text-[#471d2c]"
             >
-              View all <ArrowRight size={16} />
+              View all
+              <ArrowRight size={16} />
             </Link>
           </div>
 
@@ -124,9 +151,13 @@ const DashboardPage = () => {
                     <p className="truncate text-sm font-semibold text-gray-800">
                       {quote.customerName}
                     </p>
+
                     <p className="mt-1 truncate text-xs text-gray-400">
-                      {quote.productName || quote.categoryName || 'General enquiry'}
+                      {quote.productName ||
+                        quote.categoryName ||
+                        'General enquiry'}
                     </p>
+
                     <p className="mt-2 flex items-center gap-1 text-xs text-gray-400">
                       <Clock size={12} />
                       {formatDate(quote.createdAt)}
@@ -144,13 +175,14 @@ const DashboardPage = () => {
           </div>
         </section>
 
-        {/* Recent contact messages */}
+        {/* RECENT CONTACT MESSAGES */}
         <section className="overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm">
           <div className="flex items-center justify-between border-b border-gray-100 px-6 py-5">
             <div>
               <h2 className="font-serif text-xl font-semibold text-[#471d2c]">
                 Recent Messages
               </h2>
+
               <p className="mt-1 text-xs text-gray-400">
                 Latest contact form submissions
               </p>
@@ -160,7 +192,8 @@ const DashboardPage = () => {
               to="/contacts"
               className="flex items-center gap-1 text-sm font-semibold text-[#a37547] hover:text-[#471d2c]"
             >
-              View all <ArrowRight size={16} />
+              View all
+              <ArrowRight size={16} />
             </Link>
           </div>
 
@@ -175,9 +208,11 @@ const DashboardPage = () => {
                     <p className="truncate text-sm font-semibold text-gray-800">
                       {contact.name}
                     </p>
+
                     <p className="mt-1 truncate text-xs text-gray-400">
                       {contact.subject || contact.email}
                     </p>
+
                     <p className="mt-2 flex items-center gap-1 text-xs text-gray-400">
                       <Clock size={12} />
                       {formatDate(contact.createdAt)}
@@ -194,6 +229,7 @@ const DashboardPage = () => {
             )}
           </div>
         </section>
+
       </div>
     </div>
   );
